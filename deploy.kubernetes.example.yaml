@@ -1,0 +1,21 @@
+# Example Kubernetes deployment configuration
+
+repository:
+  url: "https://github.com/username/my-app.git"
+  branch: "main"
+
+deployment:
+  type: kubernetes
+  target: "my-cluster"
+  options:
+    namespace: "production"
+    manifest: "k8s"  # Directory containing Kubernetes manifests
+
+build:
+  command: "docker build -t my-app:latest ."
+  env:
+    DOCKER_BUILDKIT: "1"
+
+environment:
+  APP_ENV: "production"
+

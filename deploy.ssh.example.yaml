@@ -1,0 +1,21 @@
+# Example SSH-based deployment configuration
+
+repository:
+  url: "git@github.com:username/my-app.git"
+  branch: "main"
+  ssh_key: "~/.ssh/id_rsa"  # SSH key for authentication
+
+deployment:
+  type: ssh
+  target: "user@example.com"  # SSH target
+  options:
+    deploy_path: "/opt/my-app"
+    remote_command: "cd /opt/my-app && ./deploy.sh"
+
+build:
+  command: "npm run build"
+  working_dir: "frontend"
+
+environment:
+  NODE_ENV: "production"
+

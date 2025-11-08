@@ -1,0 +1,47 @@
+# Example deployment configuration for fastup
+
+# Repository configuration
+repository:
+  url: "https://github.com/username/repository.git"
+  branch: "main"  # Can be a branch, tag, or commit hash
+  # Optional: token for private repositories
+  # token: "your-github-token"
+  # Optional: SSH key path for SSH-based authentication
+  # ssh_key: "~/.ssh/id_rsa"
+
+# Deployment configuration
+deployment:
+  type: docker  # Options: docker, kubernetes, ssh, local, custom
+  target: "production-server"
+  options:
+    # Docker-specific options
+    image_name: "my-app"
+    dockerfile: "Dockerfile"
+    registry: "registry.example.com"  # Optional: Docker registry
+    deploy_command: "docker-compose up -d"  # Optional: Custom deploy command
+    
+    # Kubernetes-specific options (if type is kubernetes)
+    # namespace: "production"
+    # manifest: "k8s"
+    
+    # SSH-specific options (if type is ssh)
+    # deploy_path: "/opt/my-app"
+    # remote_command: "systemctl restart my-app"
+    
+    # Local/Custom options
+    # command: "npm start"
+    # script: "scripts/deploy.sh"
+
+# Optional: Build configuration
+build:
+  command: "cargo build --release"  # Build command
+  working_dir: "."  # Optional: Working directory relative to repo root
+  env:  # Optional: Environment variables for build
+    RUST_BACKTRACE: "1"
+    BUILD_MODE: "production"
+
+# Optional: Environment variables for deployment
+environment:
+  NODE_ENV: "production"
+  DATABASE_URL: "postgresql://localhost/mydb"
+
